@@ -1,0 +1,387 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "DM Sans", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Ciemny Niebieski · Metaliczne Srebro · Biel */
+  --color-navy-brand: #0f2a52;
+  --color-navy-brand-hover: #173c73;
+  --color-navy-deep: #0a1628;
+  --color-navy-soft: #e8edf5;
+  --color-silver-canvas: #e4e9f1;
+  --color-silver-surface: #ffffff;
+  --color-silver-panel: #f4f7fb;
+  --color-silver-border: #cbd5e1;
+  --color-metal-light: #e2e8f0;
+  --color-metal-mid: #94a3b8;
+  --color-metal-dark: #475569;
+  --color-lcd-bg: #0A0F1D;
+  --color-lcd-text: #f1f5f9;
+  --color-accent-cyan: #00E5FF;
+  --color-accent-blue: #1E88E5;
+  --color-accent-amber: #f59e0b;
+  --color-accent-gold: #d99b38;
+  --color-accent-green: #10b981;
+  --color-sport-canvas: #0A0F1D;
+  --color-sport-card: #121B2E;
+}
+
+@layer utilities {
+  .font-mono {
+    font-family: var(--font-sans) !important;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+}
+
+:root {
+  --mtc-border-metal: rgba(148, 163, 184, 0.2);
+  --mtc-border-metal-light: #cbd5e1;
+  --mtc-canvas-dark: #0A0F1D;
+  --mtc-card-dark: #121B2E;
+  --mtc-cyan: #00E5FF;
+  --mtc-blue: #1E88E5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #e8eef6;
+    color: #0b1a30;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  html.dark {
+    background-color: #0A0F1D;
+    background-image:
+      radial-gradient(ellipse 65% 40% at 15% 0%, rgba(30, 136, 229, 0.14), transparent 58%),
+      radial-gradient(ellipse 48% 36% at 88% 6%, rgba(217, 155, 56, 0.08), transparent 56%),
+      radial-gradient(ellipse 55% 38% at 50% 10%, rgba(0, 229, 255, 0.06), transparent 55%),
+      linear-gradient(180deg, #0A0F1D 0%, #0A0F1D 100%);
+    background-attachment: fixed;
+    color: #f1f5f9;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: clip;
+    overscroll-behavior-y: none;
+    line-height: 1.5;
+  }
+
+  /* Ensure images, SVGs and videos inside any tab never cause horizontal overflow */
+  img,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+}
+
+/* === MTC AI SPORT — Sleek Navy / Cyan / Blue Surfaces === */
+.mtc-metal-shell {
+  background: linear-gradient(180deg, #f8fafd 0%, #eef2f8 100%);
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 12px 32px rgba(10, 15, 29, 0.08);
+}
+
+.dark .mtc-metal-shell {
+  background: #121B2E;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 16px 40px rgba(2, 6, 18, 0.5);
+}
+
+.mtc-metal-topbar {
+  background: linear-gradient(135deg, #0f2a52 0%, #0A0F1D 100%);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #f8fafc;
+}
+
+.dark .mtc-metal-topbar {
+  background: #121B2E;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.mtc-metal-badge {
+  background: linear-gradient(145deg, #00E5FF, #1E88E5 60%, #0f2a52 100%);
+  border: 1px solid rgba(0, 229, 255, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 229, 255, 0.2);
+}
+
+.mtc-metal-panel {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 2px 10px rgba(15, 42, 82, 0.04);
+}
+
+.dark .mtc-metal-panel {
+  background: #121B2E;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 8px 24px rgba(2, 6, 18, 0.3);
+}
+
+.mtc-sport-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+}
+
+.dark .mtc-sport-card {
+  background: #121B2E;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.mtc-sport-subcard {
+  background: #f4f7fb;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.625rem;
+}
+
+.dark .mtc-sport-subcard {
+  background: #172238;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.mtc-lcd-screen {
+  background: #0A0F1D;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.mtc-metal-pill {
+  background: rgba(30, 136, 229, 0.1);
+  color: #0f2a52;
+  border: 1px solid rgba(30, 136, 229, 0.25);
+}
+
+.dark .mtc-metal-pill {
+  background: rgba(0, 229, 255, 0.1);
+  color: #00E5FF;
+  border: 1px solid rgba(0, 229, 255, 0.28);
+}
+
+.mtc-metal-btn {
+  background: #f1f5f9;
+  color: #0f2a52;
+  border: 1px solid #cbd5e1;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.mtc-metal-btn:hover {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+.dark .mtc-metal-btn {
+  background: #172238;
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+.dark .mtc-metal-btn:hover {
+  background: #1f2f4d;
+  color: #ffffff;
+  border-color: rgba(0, 229, 255, 0.45);
+}
+
+.mtc-metal-btn-active {
+  background: #1E88E5;
+  color: #ffffff;
+  border: 1px solid rgba(0, 229, 255, 0.55);
+  box-shadow: 0 4px 14px rgba(30, 136, 229, 0.3);
+}
+
+.mtc-action-btn {
+  background: #1E88E5;
+  color: #ffffff;
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  box-shadow: 0 4px 12px rgba(30, 136, 229, 0.28);
+  transition: filter 0.15s ease, transform 0.12s ease;
+}
+.mtc-action-btn:hover {
+  filter: brightness(1.1);
+}
+.mtc-action-btn:active {
+  transform: scale(0.99);
+}
+
+/* Animated courier marker keyframes for live Google Maps */
+@keyframes mtcCourierPulse {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  70% { transform: scale(1.75); opacity: 0; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+@keyframes mtcCourierRide {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(-2deg); }
+}
+.mtc-courier-ring {
+  animation: mtcCourierPulse 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.mtc-courier-ride {
+  animation: mtcCourierRide 1.1s ease-in-out infinite;
+}
+
+/* Animated AI Coach Video-Chat & Real Gym Avatar motion */
+@keyframes mtcCoachBreathe {
+  0%, 100% { transform: scale(1) translateY(0px); }
+  50% { transform: scale(1.028) translateY(-1.5px); }
+}
+@keyframes mtcCoachSpeakMotion {
+  0%, 100% { transform: scale(1.03) translate(0px, 0px) rotate(0deg); }
+  25% { transform: scale(1.052) translate(1px, -2px) rotate(0.45deg); }
+  50% { transform: scale(1.04) translate(-1px, 0.5px) rotate(-0.35deg); }
+  75% { transform: scale(1.056) translate(0.5px, -1.5px) rotate(0.25deg); }
+}
+@keyframes mtcCoachWorkoutMotion {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(5px) scale(1.025); }
+}
+@keyframes mtcRadarRing {
+  0% { transform: scale(0.95); opacity: 0.72; }
+  80% { transform: scale(1.18); opacity: 0; }
+  100% { transform: scale(1.18); opacity: 0; }
+}
+.mtc-coach-breathe {
+  animation: mtcCoachBreathe 3.8s ease-in-out infinite;
+}
+.mtc-coach-speak-motion {
+  animation: mtcCoachSpeakMotion 0.78s ease-in-out infinite;
+}
+.mtc-coach-workout-motion {
+  animation: mtcCoachWorkoutMotion 1.9s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+.mtc-radar-ring {
+  animation: mtcRadarRing 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Runner camera vision filters */
+.mtc-cam-normal {
+  filter: contrast(1.05) saturate(1.05);
+}
+.mtc-cam-night {
+  filter: grayscale(1) brightness(1.25) contrast(1.35) sepia(100%) hue-rotate(75deg) saturate(2.4);
+}
+.mtc-cam-thermal {
+  filter: contrast(1.5) saturate(2.8) hue-rotate(185deg) brightness(1.05);
+}
+
+/* Interactive live radar / satellite map textures */
+.mtc-map-radar {
+  background:
+    repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.14) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(148, 163, 184, 0.14) 0 1px, transparent 1px 22px),
+    linear-gradient(145deg, #0f2942 0%, #09182b 60%, #102a43 100%);
+}
+.mtc-map-satellite {
+  background:
+    radial-gradient(circle at 28% 35%, rgba(16, 185, 129, 0.3), transparent 36%),
+    radial-gradient(circle at 72% 62%, rgba(59, 130, 246, 0.28), transparent 40%),
+    repeating-linear-gradient(25deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 18px),
+    linear-gradient(160deg, #132a2e 0%, #1b2845 55%, #0e1b2d 100%);
+}
+
+/* Custom sleek range scrubber */
+.mtc-range-slider {
+  accent-color: #22d3ee;
+}
+
+/* Safe-area padding helpers for notched Android / iOS devices in portrait & landscape */
+.mtc-safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.mtc-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.mtc-safe-left {
+  padding-left: env(safe-area-inset-left, 0px);
+}
+.mtc-safe-right {
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Unified tab container: zero horizontal leak + smooth responsive tables & typography */
+.mtc-viewport-stage {
+  container-type: inline-size;
+  container-name: mtc-stage;
+  width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.mtc-viewport-stage table {
+  border-collapse: collapse;
+}
+
+/* Make modals automatically scrollable & comfortably bounded on short landscape phones without clipping top edges */
+.fixed.inset-0.items-center.justify-center {
+  align-items: safe center;
+}
+[data-compact-landscape="true"] .fixed.inset-0.items-center.justify-center {
+  align-items: flex-start;
+  padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+[data-compact-landscape="true"] .fixed.inset-0.items-center.justify-center > div {
+  max-height: 92dvh;
+  overflow-y: auto;
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+/* Touch comfort on iOS / Android / touch devices without bloating desktop density */
+[data-touch="true"] button,
+[data-touch="true"] select {
+  touch-action: manipulation;
+}
+[data-os="ios"] input,
+[data-os="ios"] select,
+[data-os="ios"] textarea {
+  font-size: max(16px, 0.875rem);
+}
+
+/* Real landscape phones & small tablets: enable split dashboard automatically */
+@media (orientation: landscape) and (min-width: 680px) and (max-width: 1023px) {
+  .mtc-landscape-split {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .mtc-landscape-split > .mtc-split-col {
+    grid-column: span 6 / span 6;
+  }
+}
+
+/* Scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.clinical-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.clinical-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.clinical-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+.clinical-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

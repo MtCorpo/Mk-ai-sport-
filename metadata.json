@@ -1,0 +1,6 @@
+{
+  "name": "MTC KROPELKA – Global Sports AI Platform",
+  "description": "Enterprise global sports, health, AI personal trainer, express water & nutrition delivery, live GPS tracking, 192-country marketplace, AI Studio, and social community.",
+  "requestFramePermissions": ["geolocation", "camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
