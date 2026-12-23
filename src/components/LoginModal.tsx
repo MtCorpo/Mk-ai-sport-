@@ -353,7 +353,7 @@ export const LoginModal: React.FC = () => {
               }`}
             >
               <img
-                src="/assets/aistudio/1797263984771_1f329e7f.jpg"
+                src="./assets/aistudio/1797263984771_1f329e7f.jpg"
                 alt="MK-FIT.AI.STUDIO"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-[50%_28%] select-none pointer-events-none"

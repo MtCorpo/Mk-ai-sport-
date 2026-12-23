@@ -18,7 +18,7 @@ import {
   Loader2
 } from 'lucide-react';
 
-export const LOGIN_GRAPHIC_SRC = '/assets/aistudio/1797870513656_fad3f52e.jpg';
+export const LOGIN_GRAPHIC_SRC = './assets/aistudio/1797870513656_fad3f52e.jpg';
 
 interface MkPulseEmblemProps {
   className?: string;
@@ -116,7 +116,7 @@ interface LoginPageProps {
 }
 
 /**
- * Exact 1:1 Login Screen using /assets/aistudio/1797870513656_fad3f52e.jpg
+ * Exact 1:1 Login Screen using ./assets/aistudio/1797870513656_fad3f52e.jpg
  * Nothing is added or altered visually — only the fields, icons, buttons,
  * and links present on the graphic are wired as interactive controls.
  */
