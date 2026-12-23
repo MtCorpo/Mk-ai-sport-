@@ -14,8 +14,8 @@ import {
 export type CoachCameraAngle = 'front' | 'back' | 'left' | 'right' | 'all';
 export type CoachVoiceState = 'idle' | 'listening' | 'thinking' | 'speaking';
 
-export const GYM_AVATAR_TURNAROUND_SRC = '/assets/aistudio/image_c974c58e.png';
-export const COACH_PROFILE_PORTRAIT_SRC = '/assets/aistudio/image_0806e7b4.png';
+export const GYM_AVATAR_TURNAROUND_SRC = './assets/aistudio/image_c974c58e.png';
+export const COACH_PROFILE_PORTRAIT_SRC = './assets/aistudio/image_0806e7b4.png';
 
 const QUADRANT_TRANSFORMS: Record<Exclude<CoachCameraAngle, 'all'>, string> = {
   front: 'translate(0%, 0%)',
@@ -48,8 +48,8 @@ interface GymTrainingAvatarCardProps {
 
 /**
  * Real Gym Turnaround Training Avatar (#1 AI Workout & Video Instruction)
- * Uses user-supplied 2x2 gym studio reference /assets/aistudio/image_c974c58e.png
- * plus animated coaching PiP /assets/aistudio/image_0806e7b4.png.
+ * Uses user-supplied 2x2 gym studio reference ./assets/aistudio/image_c974c58e.png
+ * plus animated coaching PiP ./assets/aistudio/image_0806e7b4.png.
  */
 export const GymTrainingAvatarStage: React.FC<GymTrainingAvatarCardProps> = ({
   angle,
@@ -218,7 +218,7 @@ const EQUALIZER_BARS = [24, 52, 76, 40, 88, 64, 96, 56, 82, 46, 92, 68, 44, 84, 
 
 /**
  * Animated Live Video-Chat Coach Avatar
- * Combines the close-up male profile graphic (/assets/aistudio/image_0806e7b4.png)
+ * Combines the close-up male profile graphic (./assets/aistudio/image_0806e7b4.png)
  * with continuous voice telemetry, audio-reactive equalizer & PiP gym posture turnaround.
  */
 export const CoachVideoChatAvatar: React.FC<CoachVideoChatAvatarProps> = ({
